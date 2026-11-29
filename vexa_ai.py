@@ -1,4 +1,5 @@
 import os
+import sys
 import re
 import time
 import math
@@ -16,8 +17,11 @@ from google.genai import types
 # Author: Abdul Wali Khan
 # ============================================================================
 
-# Ensure .env and audio files load cleanly even when launched from a shortcut
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Resolve base folder whether running as .py script or compiled VEXA.exe
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(BASE_DIR)
 
 load_dotenv(os.path.join(BASE_DIR, ".env"))
